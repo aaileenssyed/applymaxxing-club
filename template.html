@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applymaxxing Club: free stages, in simple words</title>
+<meta name="description" content="Open calls for speakers, plus simple answers for first-time speakers. Everyone welcome. Let them say no.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#17202a;--mut:#5b6b7a;--line:#dfe6ec;--acc:#6c2bd9;--chip:#f1eafd}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--fg:#eef2f6;--mut:#a7b4c2;--line:#2a333f;--acc:#c4a6ff;--chip:#26203a}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:980px;margin:0 auto;padding:24px 18px 60px}
+h1{margin:0 0 4px;font-size:34px}h2.sec{margin:34px 0 8px;font-size:24px}.sub{color:var(--mut)}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.box h3{margin:14px 0 4px}.box p{margin:6px 0}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+input,select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font-size:15px}
+#q{flex:1;min-width:220px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h2{margin:0 0 4px;font-size:18px}a{color:var(--acc)}
+.meta{color:var(--mut);font-size:14px}.soon{font-weight:700}
+.tag{display:inline-block;background:var(--chip);border-radius:999px;padding:2px 9px;font-size:12px;margin:4px 4px 0 0}
+footer{color:var(--mut);font-size:13px;margin-top:40px}
+</style></head><body><main>
+<h1>Applymaxxing Club</h1>
+<p><strong>Free stages, hand-checked. Let them say no.</strong></p>
+<p>I am Aaileen Sarwar Syed. I don't self-reject. I apply. That is how I got to TEDxLewisUniversity, CornCon, and Plan She, and became a Women Techmakers Ambassador. None of those stages came looking for me.</p>
+<p>People keep asking me how to start speaking, so I put the answers and the open calls in one place. This is for everyone, women and men, students and senior engineers who have never spoken. If you think stages are for other people, you are exactly who this is for.</p>
+
+<div class="box" id="newsletter">
+<h3 style="margin-top:0">Get the newsletter</h3>
+<p>A short email with open stages and one simple tip. No spam, no gimmicks.</p>
+<!-- TODO Aaileen: replace this line with your Kit signup link or form embed -->
+<p><strong>Signup link coming very soon. Until then, write to <a href="mailto:applymaxxing@gmail.com">applymaxxing@gmail.com</a> and I will add you.</strong></p>
+</div>
+
+<h2 class="sec">Start here</h2>
+<div class="box">
+<h3 style="margin-top:0">What is a CFP?</h3>
+<p>Call for Papers, or call for speakers. A conference says: we need talks, send us yours by this date. You send a title, a short description, and a few lines about you. That is the whole application, most of the time.</p>
+<h3>Am I qualified?</h3>
+<p>If you have done a thing, fixed a thing, or learned a thing the hard way, you can talk about it. Conferences need beginners explaining beginner things, not only experts. You do not need to feel ready. You need one true thing you can explain simply.</p>
+<h3>What would I even speak about?</h3>
+<p>Start here: what do people keep asking you? What did you learn the hard way? What would you tell yourself two years ago? What big word did nobody explain to you in simple words? Pick one. That is a talk.</p>
+<h3>What is an abstract?</h3>
+<p>Five to ten sentences. The problem, what you did or learned, and what the audience walks away with. Plain words win. Reviewers are tired humans reading hundreds of these.</p>
+<h3>Does it cost money? Do they pay travel?</h3>
+<p>Applying is usually free. Travel is the real question. Some conferences cover flight and hotel, some give only a free ticket, some cover nothing. This list does not know, so check the conference page before you fall in love with a stage. Remote talks cost you nothing, start there if money is tight.</p>
+<h3>What if they say no?</h3>
+<p>Then they said no, not you. That is the whole club. A no is data, not a verdict. Send the same talk to the next stage. Everyone you see speaking has a pile of nos you never saw.</p>
+<h3>Want help with yours?</h3>
+<p>If you want a second pair of eyes on a proposal, or help getting ready to speak, you can reach me on Topmate: <a href="https://topmate.io/aaileensyed">topmate.io/aaileensyed</a> (CFP Proposal Guidance and Public Speaking Coaching).</p>
+</div>
+
+<h2 class="sec">Find your stage</h2>
+<p class="sub">Open calls, scraped __SCRAPED__ from public datasets. Honest warning: this list is unchecked. Dates in datasets can be wrong or move, and deadlines here are dates only, no timezone. Always check the conference's own page before you write your proposal. Expired calls are hidden automatically.</p>
+<div class="controls" id="chips"></div>
+<div class="controls">
+<input id="q" type="search" placeholder="Search name, place, topic...">
+<select id="where"><option value="">Online and in person</option><option value="online">Online only</option><option value="inperson">In person only</option></select>
+<select id="when"><option value="">Any deadline</option><option value="14">Closing in 14 days</option><option value="30">Closing in 30 days</option><option value="90">Closing in 90 days</option></select>
+<select id="topic"><option value="">All topics</option></select>
+<select id="sort"><option value="deadline">Sort: deadline first</option><option value="name">Sort: name</option><option value="event">Sort: event date</option></select>
+</div>
+<p class="sub" id="count"></p>
+<section id="list"></section>
+<footer>Applymaxxing Club, by Aaileen Sarwar Syed. Data from public community datasets, with thanks: developers.events, confs.tech (conference-data), and Kaplan dev-call-for-papers. Each call links to the conference. Found a wrong date? Trust the conference page, not this list, and tell me at <a href="mailto:applymaxxing@gmail.com">applymaxxing@gmail.com</a>.</footer>
+</main>
+<script>
+const DATA=/*__DATA__*/;
+const PRESETS=["All","Cybersecurity","Women in Tech","Community days and bootcamps","AI","Community"];
+let preset="All";
+const $=id=>document.getElementById(id);
+PRESETS.forEach(p=>{const b=document.createElement("button");b.className="chip";b.textContent=p;
+ b.setAttribute("aria-pressed",p==="All");b.onclick=()=>{preset=p;[...$("chips").children].forEach(c=>c.setAttribute("aria-pressed",c===b));render()};$("chips").append(b)});
+[...new Set(DATA.flatMap(r=>r.topics.split(", ").filter(Boolean)))].sort().forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;$("topic").append(o)});
+["q","where","when","topic","sort"].forEach(id=>$(id).addEventListener("input",render));
+function days(d){const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+"T00:00:00")-t)/864e5)}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const q=$("q").value.toLowerCase(),w=$("where").value,when=+$("when").value,t=$("topic").value;
+ const live=DATA.filter(r=>days(r.cfp_deadline)>=0); // expired always hidden
+ let rows=live.filter(r=>(preset==="All"||r.presets.includes(preset))
+  &&(!q||JSON.stringify(r).toLowerCase().includes(q))
+  &&(!w||(w==="online")===r.online)&&(!when||days(r.cfp_deadline)<=when)
+  &&(!t||r.topics.split(", ").includes(t)));
+ const s=$("sort").value;
+ rows.sort((a,b)=>s==="name"?a.name.localeCompare(b.name):s==="event"?(a.event_start||"9999").localeCompare(b.event_start||"9999"):a.cfp_deadline.localeCompare(b.cfp_deadline));
+ $("count").textContent=rows.length+" open calls shown, out of "+live.length;
+ $("list").innerHTML=rows.map(r=>{const d=days(r.cfp_deadline);return `<article class="card">
+  <h2>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}</h2>
+  <div class="meta"><span class="${d<=14?"soon":""}">CFP closes ${r.cfp_deadline} (${d===0?"today":d+" days"})</span>
+  ${r.event_start?` · Event ${r.event_start}${r.event_end&&r.event_end!==r.event_start?" to "+r.event_end:""}`:""}
+  · ${esc(r.location||"Location not listed")}${r.online?" · Online":""} · via ${esc(r.source)}</div>
+  <div>${r.presets.map(p=>`<span class="tag">${esc(p)}</span>`).join("")}${r.topics?`<span class="tag">${esc(r.topics)}</span>`:""}</div></article>`}).join("")
+  ||"<p>No calls match. Try clearing a filter.</p>";
+}
+render();
+</script></body></html>
