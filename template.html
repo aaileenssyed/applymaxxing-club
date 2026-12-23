@@ -68,9 +68,10 @@ footer{color:var(--mut);font-size:13px;margin-top:40px}
 <footer>Applymaxxing Club, by Aaileen Sarwar Syed. Data from public community datasets, with thanks: developers.events, confs.tech (conference-data), and Kaplan dev-call-for-papers. Each call links to the conference. Found a wrong date? Trust the conference page, not this list, and tell me at <a href="mailto:applymaxxing@gmail.com">applymaxxing@gmail.com</a>.</footer>
 </main>
 <script>
-const MANUAL=[{"name": "She's Got Company, featured speakers", "cfp_deadline": "", "event_start": "2027-03-13", "event_end": "", "location": "Denver, CO (USA)", "online": false, "topics": "women in leadership, business, founders", "link": "https://shesgotcompany.com/march-2027/speakers", "source": "hand-found by Aaileen", "date_scraped": "2026-12-22", "presets": ["Hand-found", "Women in Tech"]}];
+const MANUAL=[{"name": "She's Got Company, featured speakers", "cfp_deadline": "", "event_start": "2027-03-13", "event_end": "", "location": "Denver, CO (USA)", "online": false, "topics": "women in leadership, business, founders", "link": "https://shesgotcompany.com/march-2027/speakers", "source": "handpicked by Aaileen", "date_scraped": "2026-12-22", "presets": ["Handpicked", "Women in Tech"]}];
 const DATA=MANUAL.concat(/*__DATA__*/);
-const PRESETS=["All","Hand-found","Cybersecurity","Women in Tech","Community days and bootcamps","AI","Community"];
+DATA.forEach(r=>{if((r.link||"").includes("sessionize.com")&&!r.presets.includes("Handpicked"))r.presets.unshift("Handpicked")});
+const PRESETS=["All","Handpicked","Cybersecurity","Women in Tech","Community days and bootcamps","AI","Community"];
 let preset="All";
 const $=id=>document.getElementById(id);
 PRESETS.forEach(p=>{const b=document.createElement("button");b.className="chip";b.textContent=p;
