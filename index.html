@@ -24,16 +24,24 @@ footer{color:var(--mut);font-size:13px;margin-top:40px}
 </style></head><body><main>
 <h1>Applymaxxing Club</h1>
 <p><strong>Free stages, hand-checked. Let them say no.</strong></p>
-<p>I am Aaileen Sarwar Syed. I don't self-reject. I apply. That is how I got to TEDxLewisUniversity, CornCon, and Plan She, and became a Women Techmakers Ambassador. None of those stages came looking for me.</p>
-<p>People keep asking me how to start speaking, so I put the answers and the open calls in one place. This is for everyone, women and men, students and senior engineers who have never spoken. If you think stages are for other people, you are exactly who this is for.</p>
-
+<h2 class="sec">Find your stage</h2>
+<p class="sub">Open calls, scraped 2026-12-20 from public datasets. Honest warning: this list is unchecked. Dates in datasets can be wrong or move, and deadlines here are dates only, no timezone. Always check the conference's own page before you write your proposal. Expired calls are hidden automatically.</p>
+<div class="controls" id="chips"></div>
+<div class="controls">
+<input id="q" type="search" placeholder="Search name, place, topic...">
+<select id="where"><option value="">Online and in person</option><option value="online">Online only</option><option value="inperson">In person only</option></select>
+<select id="when"><option value="">Any deadline</option><option value="14">Closing in 14 days</option><option value="30">Closing in 30 days</option><option value="90">Closing in 90 days</option></select>
+<select id="topic"><option value="">All topics</option></select>
+<select id="sort"><option value="deadline">Sort: deadline first</option><option value="name">Sort: name</option><option value="event">Sort: event date</option></select>
+</div>
+<p class="sub" id="count"></p>
+<section id="list"></section>
 <div class="box" id="newsletter">
 <h3 style="margin-top:0">Get the newsletter</h3>
 <p>A short email with open stages and one simple tip. No spam, no gimmicks.</p>
 <!-- TODO Aaileen: replace this line with your Kit signup link or form embed -->
-<p><strong>Signup link coming very soon. Until then, write to <a href="mailto:applymaxxing@gmail.com">applymaxxing@gmail.com</a> and I will add you.</strong></p>
+<p><strong>Join free: <a href="https://applymaxxing.kit.com/profile">applymaxxing.kit.com/profile</a></strong></p>
 </div>
-
 <h2 class="sec">Start here</h2>
 <div class="box">
 <h3 style="margin-top:0">What is a CFP?</h3>
@@ -51,19 +59,12 @@ footer{color:var(--mut);font-size:13px;margin-top:40px}
 <h3>Want help with yours?</h3>
 <p>If you want a second pair of eyes on a proposal, or help getting ready to speak, you can reach me on Topmate: <a href="https://topmate.io/aaileensyed">topmate.io/aaileensyed</a> (CFP Proposal Guidance and Public Speaking Coaching).</p>
 </div>
+<h2 class="sec">Why I made this</h2>
+<p>I am Aaileen Sarwar Syed. I don't self-reject. I apply. That is how I got to TEDxLewisUniversity, CornCon, and Plan She, and became a Women Techmakers Ambassador. None of those stages came looking for me.</p>
+<p>People keep asking me how to start speaking, so I put the answers and the open calls in one place. This is for everyone, women and men, students and senior engineers who have never spoken. If you think stages are for other people, you are exactly who this is for.</p>
 
-<h2 class="sec">Find your stage</h2>
-<p class="sub">Open calls, scraped 2026-12-20 from public datasets. Honest warning: this list is unchecked. Dates in datasets can be wrong or move, and deadlines here are dates only, no timezone. Always check the conference's own page before you write your proposal. Expired calls are hidden automatically.</p>
-<div class="controls" id="chips"></div>
-<div class="controls">
-<input id="q" type="search" placeholder="Search name, place, topic...">
-<select id="where"><option value="">Online and in person</option><option value="online">Online only</option><option value="inperson">In person only</option></select>
-<select id="when"><option value="">Any deadline</option><option value="14">Closing in 14 days</option><option value="30">Closing in 30 days</option><option value="90">Closing in 90 days</option></select>
-<select id="topic"><option value="">All topics</option></select>
-<select id="sort"><option value="deadline">Sort: deadline first</option><option value="name">Sort: name</option><option value="event">Sort: event date</option></select>
-</div>
-<p class="sub" id="count"></p>
-<section id="list"></section>
+
+
 <footer>Applymaxxing Club, by Aaileen Sarwar Syed. Data from public community datasets, with thanks: developers.events, confs.tech (conference-data), and Kaplan dev-call-for-papers. Each call links to the conference. Found a wrong date? Trust the conference page, not this list, and tell me at <a href="mailto:applymaxxing@gmail.com">applymaxxing@gmail.com</a>.</footer>
 </main>
 <script>
