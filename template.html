@@ -68,8 +68,9 @@ footer{color:var(--mut);font-size:13px;margin-top:40px}
 <footer>Applymaxxing Club, by Aaileen Sarwar Syed. Data from public community datasets, with thanks: developers.events, confs.tech (conference-data), and Kaplan dev-call-for-papers. Each call links to the conference. Found a wrong date? Trust the conference page, not this list, and tell me at <a href="mailto:applymaxxing@gmail.com">applymaxxing@gmail.com</a>.</footer>
 </main>
 <script>
-const DATA=/*__DATA__*/;
-const PRESETS=["All","Cybersecurity","Women in Tech","Community days and bootcamps","AI","Community"];
+const MANUAL=[{"name": "She's Got Company, featured speakers", "cfp_deadline": "", "event_start": "2027-03-13", "event_end": "", "location": "Denver, CO (USA)", "online": false, "topics": "women in leadership, business, founders", "link": "https://shesgotcompany.com/march-2027/speakers", "source": "hand-found by Aaileen", "date_scraped": "2026-12-22", "presets": ["Hand-found", "Women in Tech"]}];
+const DATA=MANUAL.concat(/*__DATA__*/);
+const PRESETS=["All","Hand-found","Cybersecurity","Women in Tech","Community days and bootcamps","AI","Community"];
 let preset="All";
 const $=id=>document.getElementById(id);
 PRESETS.forEach(p=>{const b=document.createElement("button");b.className="chip";b.textContent=p;
@@ -80,17 +81,17 @@ function days(d){const t=new Date();t.setHours(0,0,0,0);return Math.round((new D
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function render(){
  const q=$("q").value.toLowerCase(),w=$("where").value,when=+$("when").value,t=$("topic").value;
- const live=DATA.filter(r=>days(r.cfp_deadline)>=0); // expired always hidden
+ const live=DATA.filter(r=>!r.cfp_deadline||days(r.cfp_deadline)>=0); // expired always hidden
  let rows=live.filter(r=>(preset==="All"||r.presets.includes(preset))
   &&(!q||JSON.stringify(r).toLowerCase().includes(q))
-  &&(!w||(w==="online")===r.online)&&(!when||days(r.cfp_deadline)<=when)
+  &&(!w||(w==="online")===r.online)&&(!when||(r.cfp_deadline&&days(r.cfp_deadline)<=when))
   &&(!t||r.topics.split(", ").includes(t)));
  const s=$("sort").value;
- rows.sort((a,b)=>s==="name"?a.name.localeCompare(b.name):s==="event"?(a.event_start||"9999").localeCompare(b.event_start||"9999"):a.cfp_deadline.localeCompare(b.cfp_deadline));
+ rows.sort((a,b)=>s==="name"?a.name.localeCompare(b.name):s==="event"?(a.event_start||"9999").localeCompare(b.event_start||"9999"):(a.cfp_deadline||"9999").localeCompare(b.cfp_deadline||"9999"));
  $("count").textContent=rows.length+" open calls shown, out of "+live.length;
  $("list").innerHTML=rows.map(r=>{const d=days(r.cfp_deadline);return `<article class="card">
   <h2>${r.link?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name)}</h2>
-  <div class="meta"><span class="${d<=14?"soon":""}">CFP closes ${r.cfp_deadline} (${d===0?"today":d+" days"})</span>
+  <div class="meta"><span class="${r.cfp_deadline&&d<=14?"soon":""}">${r.cfp_deadline?`CFP closes ${r.cfp_deadline} (${d===0?"today":d+" days"})`:"No deadline stated, do not sit on it"}</span>
   ${r.event_start?` · Event ${r.event_start}${r.event_end&&r.event_end!==r.event_start?" to "+r.event_end:""}`:""}
   · ${esc(r.location||"Location not listed")}${r.online?" · Online":""} · via ${esc(r.source)}</div>
   <div>${r.presets.map(p=>`<span class="tag">${esc(p)}</span>`).join("")}${r.topics?`<span class="tag">${esc(r.topics)}</span>`:""}</div></article>`}).join("")
